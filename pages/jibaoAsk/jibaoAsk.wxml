@@ -1,0 +1,12 @@
+<view class="container">
+  <view class="chat-container" id="chatContainer">
+    <view wx:for="{{messages}}" wx:key="{{index}}" class="chat-message {{item.type}}">
+      <text>{{item.content}}</text>
+    </view>
+  </view>
+  
+  <view class="chat-input">
+    <input placeholder="输入您的问题..." value="{{inputValue}}" bindinput="handleInput"/>
+    <button class="btn btn-primary" bindtap="sendMessage">发送</button>
+  </view>
+</view>

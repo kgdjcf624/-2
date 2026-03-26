@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="login-card">
+    <text class="title">电力缺陷管理系统</text>
+    <text class="subtitle">请登录后使用</text>
+    <button class="login-btn" bindtap="handleLogin">微信授权登录</button>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="form-group">
+    <label for="protectionType">保护类型</label>
+    <picker bindchange="bindProtectionTypeChange" value="{{form.protectionTypeIndex}}" range="{{protectionTypes}}">
+      <view class="picker">
+        {{protectionTypes[form.protectionTypeIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <label for="settingValue">整定参数</label>
+    <input id="settingValue" placeholder="例如：差动门槛电流 0.5A" value="{{form.settingValue}}" bindinput="handleInput" data-field="settingValue"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="operationMode">系统运行方式</label>
+    <picker bindchange="bindOperationModeChange" value="{{form.operationModeIndex}}" range="{{operationModes}}">
+      <view class="picker">
+        {{operationModes[form.operationModeIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="checkSetting">校验</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">校验结果</text>
+    <view class="result-item">
+      <text class="result-label">保护类型：</text>
+      <text>{{result.protectionType}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">整定参数：</text>
+      <text>{{result.settingValue}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">运行方式：</text>
+      <text>{{result.operationMode}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">校验结果：</text>
+      <text>{{result.checkResult}}</text>
+    </view>
+  </view>
+</view>

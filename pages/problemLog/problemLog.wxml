@@ -1,0 +1,173 @@
+<view class="container" style="background-color: #F2F2F7; min-height: 100vh; padding: 20rpx;">
+  <view style="display: flex; gap: 15rpx; margin-bottom: 30rpx;">
+    <button class="apple-button" bindtap="openCreateLogModal" style="flex: 1; padding: 25rpx; background-color: #007AFF; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">新建缺陷</button>
+    <button class="apple-button" bindtap="openFilterModal" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">筛选</button>
+    <button class="apple-button" bindtap="exportExcel" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">导出Excel</button>
+  </view>
+  
+  <view wx:if="{{filteredLogs.length > 0}}">
+    <view class="card" wx:for="{{filteredLogs}}" wx:key="{{item.id}}" bindlongpress="handleLongPress" data-id="{{item.id}}" style="background-color: {{item.status === 'closed' ? '#F6FFED' : '#FFFFFF'}}; border-radius: 12px; padding: 25rpx; margin-bottom: 15rpx; box-shadow: 0 1px 3px rgba(0,0,0,0.12); transition: all 0.3s ease;">
+      <view style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15rpx;">
+        <text class="apple-subtitle" bindtap="openEditLogModal" data-id="{{item.id}}" style="font-size: 34rpx; font-weight: 700; color: #007AFF;">{{item.device}}</text>
+        <view style="display: flex; flex-direction: column; align-items: flex-end; gap: 10rpx;">
+          <view class="apple-status {{item.status === 'pending' ? 'apple-status-warning' : 'apple-status-success'}}">
+            {{getStatusName(item.status)}}
+          </view>
+          <view wx:if="{{item.status !== 'closed'}}" style="position: relative; min-height: 44rpx; display: flex; align-items: center; justify-content: center;">
+            <view bindtap="handleCheck" data-id="{{item.id}}" style="padding: 8rpx 20rpx; background-color: #007AFF; color: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease;">处理</view>
+            <!-- 扩大点击区域 -->
+            <view bindtap="handleCheck" data-id="{{item.id}}" style="position: absolute; top: -20rpx; left: -20rpx; right: -20rpx; bottom: -20rpx; z-index: 1; cursor: pointer;"></view>
+          </view>
+        </view>
+      </view>
+      <text class="apple-body" bindtap="openEditLogModal" data-id="{{item.id}}" style="font-size: 32rpx; color: #3C3C43; line-height: 1.5;">{{item.description}}</text>
+    </view>
+  </view>
+  
+  <view wx:else style="text-align: center; color: #8E8E93; margin-top: 40rpx;">
+    <text>暂无缺陷记录，请点击"新建缺陷"按钮创建</text>
+  </view>
+
+  <!-- 新建记录悬浮按钮 -->
+  <view class="apple-fab" bindtap="openCreateDefect">+</view>
+</view>
+
+<!-- 编辑缺陷模态框 -->
+<view class="apple-modal" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+  <view class="apple-modal-content">
+    <view class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx;">
+      <text class="apple-title">编辑缺陷</text>
+      <text class="close" bindtap="closeEditModal" style="font-size: 40rpx; color: #8E8E93; cursor: pointer;">×</text>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">变电站</text>
+      <input id="editSubstation" value="{{editForm.substation}}" disabled style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: #F2F2F7; color: #3C3C43;"/>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">间隔名称</text>
+      <input id="editDevice" value="{{editForm.device}}" bindinput="handleEditInput" data-field="device" style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: transparent; transition: all 0.3s ease; color: #3C3C43;"/>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">问题描述</text>
+      <textarea id="editDescription" value="{{editForm.description}}" bindinput="handleEditInput" data-field="description" style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: transparent; transition: all 0.3s ease; color: #3C3C43; min-height: 160rpx; resize: none;"/>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">优先级</text>
+      <picker bindchange="bindEditPriorityChange" value="{{editForm.priorityIndex}}" range="{{priorities}}">
+        <view style="padding: 25rpx; border-bottom: 1rpx solid #E5E5EA; font-size: 32rpx; color: #3C3C43;">
+          {{priorities[editForm.priorityIndex]}}
+        </view>
+      </picker>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">当前状态</text>
+      <picker bindchange="bindEditStatusChange" value="{{editForm.statusIndex}}" range="{{statuses}}">
+        <view style="padding: 25rpx; border-bottom: 1rpx solid #E5E5EA; font-size: 32rpx; color: #3C3C43;">
+          {{statuses[editForm.statusIndex]}}
+        </view>
+      </picker>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">处理人员类型</text>
+      <picker bindchange="bindEditHandlerTypeChange" value="{{editForm.handlerTypeIndex}}" range="{{handlerTypes}}">
+        <view style="padding: 25rpx; border-bottom: 1rpx solid #E5E5EA; font-size: 32rpx; color: #3C3C43;">
+          {{handlerTypes[editForm.handlerTypeIndex]}}
+        </view>
+      </picker>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">处理人员</text>
+      <input id="editHandler" placeholder="输入处理人员姓名" value="{{editForm.handler}}" bindinput="handleEditInput" data-field="handler" style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: transparent; transition: all 0.3s ease; color: #3C3C43;"/>
+    </view>
+    <view style="display: flex; gap: 20rpx; margin-top: 40rpx;">
+      <button class="apple-button" bindtap="closeEditModal" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">取消</button>
+      <button class="apple-button" bindtap="updateLog" style="flex: 1; padding: 25rpx; background-color: #007AFF; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 筛选模态框 -->
+<view class="apple-modal" wx:if="{{showFilterModal}}" bindtap="closeFilterModal">
+  <view class="apple-modal-content">
+    <view class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx;">
+      <text class="apple-title">筛选缺陷</text>
+      <text class="close" bindtap="closeFilterModal" style="font-size: 40rpx; color: #8E8E93; cursor: pointer;">×</text>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">状态</text>
+      <picker bindchange="bindFilterStatusChange" value="{{filterForm.statusIndex}}" range="{{filterStatuses}}">
+        <view style="padding: 25rpx; border-bottom: 1rpx solid #E5E5EA; font-size: 32rpx; color: #3C3C43;">
+          {{filterStatuses[filterForm.statusIndex]}}
+        </view>
+      </picker>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">处理人员类型</text>
+      <picker bindchange="bindFilterHandlerTypeChange" value="{{filterForm.handlerTypeIndex}}" range="{{filterHandlerTypes}}">
+        <view style="padding: 25rpx; border-bottom: 1rpx solid #E5E5EA; font-size: 32rpx; color: #3C3C43;">
+          {{filterHandlerTypes[filterForm.handlerTypeIndex]}}
+        </view>
+      </picker>
+    </view>
+    <view style="display: flex; gap: 20rpx; margin-top: 40rpx;">
+      <button class="apple-button" bindtap="resetFilter" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">重置</button>
+      <button class="apple-button" bindtap="applyFilter" style="flex: 1; padding: 25rpx; background-color: #007AFF; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">应用</button>
+    </view>
+  </view>
+</view>
+
+<!-- 详情模态框 -->
+<view class="apple-modal" wx:if="{{showDetailModal}}" bindtap="closeDetailModal">
+  <view class="apple-modal-content">
+    <view class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx;">
+      <text class="apple-title">缺陷详情</text>
+      <text class="close" bindtap="closeDetailModal" style="font-size: 40rpx; color: #8E8E93; cursor: pointer;">×</text>
+    </view>
+    <view style="margin-bottom: 30rpx;">
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">变电站</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.substation}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">间隔名称</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.device}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">问题所属</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.category}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">问题描述</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.description}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">优先级</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.priority}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">当前状态</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.status}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">处理人员</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.handler ? detailForm.handlerType + ' - ' + detailForm.handler : '未设置'}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">处理时间</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.handledAt || '未处理'}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">记录人</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.recorder}}</text>
+      </view>
+      <view style="display: flex; padding: 20rpx 0; border-bottom: 1rpx solid #E5E5EA; align-items: flex-start;">
+        <text style="width: 150rpx; font-size: 28rpx; font-weight: 500; color: #000000; margin-right: 20rpx; flex-shrink: 0;">创建时间</text>
+        <text style="flex: 1; font-size: 28rpx; color: #3C3C43; line-height: 1.4;">{{detailForm.createdAt}}</text>
+      </view>
+    </view>
+    <view style="display: flex; gap: 20rpx; margin-top: 40rpx;">
+      <button class="apple-button" bindtap="closeDetailModal" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">关闭</button>
+      <button wx:if="{{!fromIndexPage}}" class="apple-button" bindtap="openEditLogModal" data-id="{{detailForm.id}}" style="flex: 1; padding: 25rpx; background-color: #007AFF; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">编辑</button>
+    </view>
+  </view>
+</view>

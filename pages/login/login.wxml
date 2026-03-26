@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 背景动画：悬浮液态水滴 -->
+  <view class="drop drop-1"></view>
+  <view class="drop drop-2"></view>
+  <view class="drop drop-3"></view>
+  <view class="drop drop-4"></view>
+
+  <!-- 状态一：已登录状态 -->
+  <view class="glass-card" wx:if="{{isLoggedIn}}">
+    <view class="header">
+      <text class="title">欢迎回来</text>
+      <text class="subtitle">您已成功连接星球</text>
+    </view>
+    <view class="avatar-section">
+      <image class="avatar-img-static" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <text class="nickname-text">{{nickname}}</text>
+    </view>
+    <view class="action-section">
+      <button class="glass-login-btn" hover-class="btn-hover" bindtap="handleLogout">
+        退出登录
+      </button>
+    </view>
+  </view>
+
+  <!-- 状态二：未登录，初始页 -->
+  <view class="glass-card" wx:if="{{!isLoggedIn && !showLoginForm}}">
+    <view class="header">
+      <text class="title">Welcome</text>
+      <text class="subtitle">探索更多精彩世界</text>
+    </view>
+    <view class="action-section">
+      <button class="glass-login-btn" hover-class="btn-hover" bindtap="onShowLoginForm" style="margin-top: 40rpx;">
+        点击登录
+      </button>
+    </view>
+  </view>
+
+  <!-- 状态三：未登录，填写信息页 -->
+  <view class="glass-card" wx:if="{{!isLoggedIn && showLoginForm}}">
+    <view class="header">
+      <text class="title">完善信息</text>
+      <text class="subtitle">请授权头像与昵称以继续</text>
+    </view>
+    <view class="avatar-section">
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill"></image>
+        <view class="edit-badge"><text class="edit-icon">📷</text></view>
+      </button>
+      <text class="hint-text">点击水滴更换头像</text>
+    </view>
+    <view class="input-section">
+      <view class="glass-input-box">
+        <text class="icon">👤</text>
+        <input type="nickname" class="nickname-input" placeholder="请输入或获取微信昵称" placeholder-class="ph-color" value="{{nickname}}" bindblur="onNicknameChange" bindchange="onNicknameChange"/>
+      </view>
+    </view>
+    <view class="action-section">
+      <button class="glass-login-btn" hover-class="btn-hover" bindtap="handleLogin">
+        授权并进入
+      </button>
+    </view>
+  </view>
+</view>

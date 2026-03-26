@@ -1,0 +1,66 @@
+<view class="container" style="background-color: #F2F2F7; min-height: 100vh; padding: 20rpx;">
+  <!-- 个人信息栏 -->
+  <view class="card" bindtap="editUserInfo" style="background-color: #FFFFFF; border-radius: 12px; padding: 30rpx; margin-bottom: 30rpx; box-shadow: 0 1px 3px rgba(0,0,0,0.12); display: flex; align-items: center;">
+    <view class="user-avatar" style="width: 120rpx; height: 120rpx; border-radius: 50%; background-color: #007AFF; display: flex; align-items: center; justify-content: center; margin-right: 20rpx; box-shadow: 0 1px 3px rgba(0, 122, 255, 0.3);">
+      <image src="{{userInfo.avatarUrl}}" mode="cover" class="avatar" style="width: 120rpx; height: 120rpx; border-radius: 50%;"></image>
+      <text wx:if="{{!userInfo.avatarUrl}}" style="font-size: 48rpx; color: white;">{{getAvatarText(userInfo.nickName)}}</text>
+    </view>
+    <view class="user-details" style="flex: 1;">
+      <view style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <text class="apple-subtitle" style="font-size: 34rpx; font-weight: 700; color: #000000;">{{userInfo.nickName}}</text>
+        <text class="edit-icon" style="font-size: 28rpx; color: #007AFF;">编辑 ›</text>
+      </view>
+      <text class="apple-caption" style="font-size: 28rpx; color: #8E8E93; margin-top: 10rpx;">工作昵称: {{userInfo.workNickname || '未设置'}}</text>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="card" style="background-color: #FFFFFF; border-radius: 12px; margin-bottom: 30rpx; box-shadow: 0 1px 3px rgba(0,0,0,0.12); overflow: hidden;">
+    <view class="apple-list-item" bindtap="openMyProjects" style="padding: 30rpx; border-bottom: 1rpx solid #E5E5EA; display: flex; align-items: center; justify-content: space-between;">
+      <text class="apple-body" style="font-size: 32rpx; color: #3C3C43;">我的项目</text>
+      <text style="font-size: 32rpx; color: #8E8E93;">›</text>
+    </view>
+    <view class="apple-list-item" bindtap="openProblemLog" style="padding: 30rpx; border-bottom: 1rpx solid #E5E5EA; display: flex; align-items: center; justify-content: space-between;">
+      <text class="apple-body" style="font-size: 32rpx; color: #3C3C43;">缺陷记录</text>
+      <text style="font-size: 32rpx; color: #8E8E93;">›</text>
+    </view>
+    <view class="apple-list-item" bindtap="openTools" style="padding: 30rpx; border-bottom: 1rpx solid #E5E5EA; display: flex; align-items: center; justify-content: space-between;">
+      <text class="apple-body" style="font-size: 32rpx; color: #3C3C43;">小工具</text>
+      <text style="font-size: 32rpx; color: #8E8E93;">›</text>
+    </view>
+    <view class="apple-list-item" bindtap="showVersionInfo" style="padding: 30rpx; border-bottom: 1rpx solid #E5E5EA; display: flex; align-items: center; justify-content: space-between;">
+      <text class="apple-body" style="font-size: 32rpx; color: #3C3C43;">版本信息</text>
+      <text style="font-size: 32rpx; color: #8E8E93;">›</text>
+    </view>
+    <view class="apple-list-item" bindtap="logout" style="padding: 30rpx; display: flex; align-items: center; justify-content: space-between;">
+      <text class="apple-body" style="font-size: 32rpx; color: #FF3B30;">退出登录</text>
+      <text style="font-size: 32rpx; color: #8E8E93;">›</text>
+    </view>
+  </view>
+
+  <!-- 新建记录悬浮按钮 -->
+  <view class="apple-fab" bindtap="openCreateDefect">+</view>
+
+  <!-- 编辑用户信息模态框 -->
+  <view class="apple-modal" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+    <view class="apple-modal-content">
+      <view class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30rpx;">
+        <text class="apple-title">编辑个人信息</text>
+        <text class="close" bindtap="closeEditModal" style="font-size: 40rpx; color: #8E8E93; cursor: pointer;">×</text>
+      </view>
+      <view style="margin-bottom: 30rpx;">
+        <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">微信昵称</text>
+        <input id="nickName" value="{{userInfo.nickName}}" disabled style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: #F2F2F7; color: #3C3C43;"/>
+        <text style="font-size: 24rpx; color: #8E8E93; margin-top: 10rpx; display: block;">微信昵称不可修改，自动获取</text>
+      </view>
+      <view style="margin-bottom: 30rpx;">
+        <text class="apple-subtitle" style="margin-bottom: 15rpx; display: block;">工作昵称</text>
+        <input id="workNickname" placeholder="输入工作昵称" value="{{editForm.workNickname}}" bindinput="handleEditInput" data-field="workNickname" style="width: 100%; padding: 25rpx; border: none; border-bottom: 1rpx solid #E5E5EA; border-radius: 0; font-size: 32rpx; background-color: transparent; transition: all 0.3s ease; color: #3C3C43;"/>
+      </view>
+      <view style="display: flex; gap: 20rpx; margin-top: 40rpx;">
+        <button class="apple-button" bindtap="closeEditModal" style="flex: 1; padding: 25rpx; background-color: #F2F2F7; color: #3C3C43; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">取消</button>
+        <button class="apple-button" bindtap="saveUserInfo" style="flex: 1; padding: 25rpx; background-color: #007AFF; color: white; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

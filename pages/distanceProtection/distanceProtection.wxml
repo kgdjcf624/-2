@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="form-group">
+    <label for="protectionModel">保护装置型号</label>
+    <input id="protectionModel" placeholder="例如：RCS-931" value="{{form.protectionModel}}" bindinput="handleInput" data-field="protectionModel"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="protectionType">保护类型</label>
+    <picker id="protectionType" range="{{protectionTypes}}" value="{{form.protectionTypeIndex}}" bindchange="handlePickerChange" data-field="protectionTypeIndex">
+      <view class="picker">
+        {{protectionTypes[form.protectionTypeIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <label for="settingImpedance">整定阻抗 (Ω)</label>
+    <input id="settingImpedance" placeholder="例如：10" value="{{form.settingImpedance}}" bindinput="handleInput" data-field="settingImpedance"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="sensitiveAngle">灵敏角度 (°)</label>
+    <input id="sensitiveAngle" placeholder="例如：60" value="{{form.sensitiveAngle}}" bindinput="handleInput" data-field="sensitiveAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="settingType">定值类型</label>
+    <picker id="settingType" range="{{settingTypes}}" value="{{form.settingTypeIndex}}" bindchange="handlePickerChange" data-field="settingTypeIndex">
+      <view class="picker">
+        {{settingTypes[form.settingTypeIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <label for="testVoltage">测试电压 (V)</label>
+    <input id="testVoltage" placeholder="例如：57.7" value="{{form.testVoltage}}" bindinput="handleInput" data-field="testVoltage"/>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculateDistanceProtection">计算</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">保护装置型号：</text>
+      <text>{{result.protectionModel}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">保护类型：</text>
+      <text>{{result.protectionType}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">整定阻抗：</text>
+      <text>{{result.settingImpedance}}Ω</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">灵敏角度：</text>
+      <text>{{result.sensitiveAngle}}°</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">定值类型：</text>
+      <text>{{result.settingType}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">测试电压：</text>
+      <text>{{result.testVoltage}}V</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">需要施加电流：</text>
+      <text>{{result.requiredCurrent}}A</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">需要施加角度：</text>
+      <text>{{result.requiredAngle}}°</text>
+    </view>
+  </view>
+</view>

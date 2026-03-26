@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="form-group">
+    <label for="zeroSequenceCurrent">零序电流 (A)</label>
+    <input id="zeroSequenceCurrent" placeholder="例如：5" value="{{form.zeroSequenceCurrent}}" bindinput="handleInput" data-field="zeroSequenceCurrent"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="zeroSequenceCurrentAngle">零序电流角度 (°)</label>
+    <input id="zeroSequenceCurrentAngle" placeholder="例如：0" value="{{form.zeroSequenceCurrentAngle}}" bindinput="handleInput" data-field="zeroSequenceCurrentAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="zeroSequenceVoltage">零序电压 (V)</label>
+    <input id="zeroSequenceVoltage" placeholder="例如：100" value="{{form.zeroSequenceVoltage}}" bindinput="handleInput" data-field="zeroSequenceVoltage"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="zeroSequenceVoltageAngle">零序电压角度 (°)</label>
+    <input id="zeroSequenceVoltageAngle" placeholder="例如：180" value="{{form.zeroSequenceVoltageAngle}}" bindinput="handleInput" data-field="zeroSequenceVoltageAngle"/>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculateZeroSequenceDirection">计算</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">零序电流：</text>
+      <text>{{result.zeroSequenceCurrent}}A, 角度={{result.zeroSequenceCurrentAngle}}°</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">零序电压：</text>
+      <text>{{result.zeroSequenceVoltage}}V, 角度={{result.zeroSequenceVoltageAngle}}°</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">功率方向：</text>
+      <text>{{result.powerDirection}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">接线检查：</text>
+      <text>{{result.isCorrectWiring ? '接线正确' : '请检查接线'}}</text>
+    </view>
+  </view>
+</view>

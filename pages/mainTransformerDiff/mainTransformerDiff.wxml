@@ -1,0 +1,140 @@
+<view class="container">
+  <view class="form-group">
+    <label for="connectionGroup">接线组别</label>
+    <picker bindchange="bindConnectionGroupChange" value="{{form.connectionGroupIndex}}" range="{{connectionGroups}}">
+      <view class="picker">
+        {{connectionGroups[form.connectionGroupIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <label for="ctRatioHigh">高压侧CT变比</label>
+    <input id="ctRatioHigh" placeholder="例如：1200/5" value="{{form.ctRatioHigh}}" bindinput="handleInput" data-field="ctRatioHigh"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ctRatioLow">低压侧CT变比</label>
+    <input id="ctRatioLow" placeholder="例如：3000/5" value="{{form.ctRatioLow}}" bindinput="handleInput" data-field="ctRatioLow"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ptRatio">PT变比</label>
+    <input id="ptRatio" placeholder="例如：220000/100" value="{{form.ptRatio}}" bindinput="handleInput" data-field="ptRatio"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="referenceSide">基准侧</label>
+    <picker bindchange="bindReferenceSideChange" value="{{form.referenceSideIndex}}" range="{{referenceSides}}">
+      <view class="picker">
+        {{referenceSides[form.referenceSideIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="section-title">
+    <text>高压侧电流</text>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIa">Ia (A)</label>
+    <input id="highIa" placeholder="例如：5" value="{{form.highIa}}" bindinput="handleInput" data-field="highIa"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIaAngle">Ia角度 (°)</label>
+    <input id="highIaAngle" placeholder="例如：0" value="{{form.highIaAngle}}" bindinput="handleInput" data-field="highIaAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIb">Ib (A)</label>
+    <input id="highIb" placeholder="例如：5" value="{{form.highIb}}" bindinput="handleInput" data-field="highIb"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIbAngle">Ib角度 (°)</label>
+    <input id="highIbAngle" placeholder="例如：-120" value="{{form.highIbAngle}}" bindinput="handleInput" data-field="highIbAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIc">Ic (A)</label>
+    <input id="highIc" placeholder="例如：5" value="{{form.highIc}}" bindinput="handleInput" data-field="highIc"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="highIcAngle">Ic角度 (°)</label>
+    <input id="highIcAngle" placeholder="例如：120" value="{{form.highIcAngle}}" bindinput="handleInput" data-field="highIcAngle"/>
+  </view>
+  
+  <view class="section-title">
+    <text>低压侧电流</text>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIa">Ia (A)</label>
+    <input id="lowIa" placeholder="例如：12" value="{{form.lowIa}}" bindinput="handleInput" data-field="lowIa"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIaAngle">Ia角度 (°)</label>
+    <input id="lowIaAngle" placeholder="例如：30" value="{{form.lowIaAngle}}" bindinput="handleInput" data-field="lowIaAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIb">Ib (A)</label>
+    <input id="lowIb" placeholder="例如：12" value="{{form.lowIb}}" bindinput="handleInput" data-field="lowIb"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIbAngle">Ib角度 (°)</label>
+    <input id="lowIbAngle" placeholder="例如：-90" value="{{form.lowIbAngle}}" bindinput="handleInput" data-field="lowIbAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIc">Ic (A)</label>
+    <input id="lowIc" placeholder="例如：12" value="{{form.lowIc}}" bindinput="handleInput" data-field="lowIc"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="lowIcAngle">Ic角度 (°)</label>
+    <input id="lowIcAngle" placeholder="例如：150" value="{{form.lowIcAngle}}" bindinput="handleInput" data-field="lowIcAngle"/>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculateMainTransformerDiff">计算</button>
+    <button class="btn btn-primary" bindtap="gotoHexagonTest">测六角图</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">高压侧归算后：</text>
+      <text>{{result.highSide}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">低压侧归算后：</text>
+      <text>{{result.lowSide}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">差动电流：</text>
+      <text>{{result.diffCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">制动电流：</text>
+      <text>{{result.brakeCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">不平衡度：</text>
+      <text>{{result.unbalance}}%</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">差流是否超门槛：</text>
+      <text>{{result.isOverThreshold ? '是' : '否'}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">接线检查：</text>
+      <text>请检查CT极性和相序是否正确</text>
+    </view>
+  </view>
+</view>

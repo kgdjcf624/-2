@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="angle-inputs">
+    <view class="angle-inputs-row">
+      <view class="angle-inputs-column">
+        <view class="angle-item">
+          <text>高侧Ia: </text>
+          <input type="number" value="{{angles.highIa}}" bindinput="bindAngleInput" data-angle="highIa" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+        <view class="angle-item">
+          <text>高侧Ib: </text>
+          <input type="number" value="{{angles.highIb}}" bindinput="bindAngleInput" data-angle="highIb" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+        <view class="angle-item">
+          <text>高侧Ic: </text>
+          <input type="number" value="{{angles.highIc}}" bindinput="bindAngleInput" data-angle="highIc" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+      </view>
+      <view class="angle-inputs-column">
+        <view class="angle-item">
+          <text>低侧Ia: </text>
+          <input type="number" value="{{angles.lowIa}}" bindinput="bindAngleInput" data-angle="lowIa" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+        <view class="angle-item">
+          <text>低侧Ib: </text>
+          <input type="number" value="{{angles.lowIb}}" bindinput="bindAngleInput" data-angle="lowIb" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+        <view class="angle-item">
+          <text>低侧Ic: </text>
+          <input type="number" value="{{angles.lowIc}}" bindinput="bindAngleInput" data-angle="lowIc" placeholder="输入角度" />
+          <text>°</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <button class="draw-button" bindtap="drawHexagon">画图</button>
+  
+  <canvas class="vector-canvas" id="vectorCanvas" canvas-id="vectorCanvas"></canvas>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="clearVectors">清除</button>
+    <button class="btn btn-primary" bindtap="screenshotHexagon">截图</button>
+  </view>
+</view>

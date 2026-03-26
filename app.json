@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/app/app",
+    "pages/tools/tools",
+    "pages/myMenu/myMenu",
+    "pages/myProjects/myProjects",
+    "pages/addInterval/addInterval",
+    "pages/factoryPassword/factoryPassword",
+    "pages/jibaoAsk/jibaoAsk",
+    "pages/mainTransformerDiff/mainTransformerDiff",
+    "pages/busDiff/busDiff",
+    "pages/distanceProtection/distanceProtection",
+    "pages/zeroSequenceDirection/zeroSequenceDirection",
+    "pages/settingCheck/settingCheck",
+    "pages/powerCalculation/powerCalculation",
+    "pages/problemLog/problemLog",
+    "pages/createDefect/createDefect",
+    "pages/mainTransformerCurrent/mainTransformerCurrent",
+    "pages/hexagonTest/hexagonTest"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "时光记录",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8E8E93",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "fontSize": 28,
+    "iconSize": 32,
+    "list": [
+      {
+        "pagePath": "pages/app/app",
+        "text": "🏠 首页"
+      },
+      {
+        "pagePath": "pages/myMenu/myMenu",
+        "text": "👤 我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "version": "1.0.2"
+}

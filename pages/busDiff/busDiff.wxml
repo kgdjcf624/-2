@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="form-group">
+    <label for="branchCount">支路数量</label>
+    <picker bindchange="bindBranchCountChange" value="{{form.branchCountIndex}}" range="{{branchCounts}}">
+      <view class="picker">
+        {{branchCounts[form.branchCountIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view id="branchInputs">
+    <view wx:for="{{form.branches}}" wx:key="{{index}}">
+      <view class="section-title">
+        <text>支路 {{index + 1}}</text>
+      </view>
+      <view class="form-group">
+        <label for="ctRatio{{index}}">CT变比</label>
+        <input id="ctRatio{{index}}" placeholder="例如：1000/5" value="{{item.ctRatio}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="ctRatio"/>
+      </view>
+      <view class="form-group">
+        <label for="ia{{index}}">Ia (A)</label>
+        <input id="ia{{index}}" placeholder="例如：5" value="{{item.ia}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="ia"/>
+      </view>
+      <view class="form-group">
+        <label for="iaAngle{{index}}">Ia角度 (°)</label>
+        <input id="iaAngle{{index}}" placeholder="例如：0" value="{{item.iaAngle}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="iaAngle"/>
+      </view>
+      <view class="form-group">
+        <label for="ib{{index}}">Ib (A)</label>
+        <input id="ib{{index}}" placeholder="例如：5" value="{{item.ib}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="ib"/>
+      </view>
+      <view class="form-group">
+        <label for="ibAngle{{index}}">Ib角度 (°)</label>
+        <input id="ibAngle{{index}}" placeholder="例如：-120" value="{{item.ibAngle}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="ibAngle"/>
+      </view>
+      <view class="form-group">
+        <label for="ic{{index}}">Ic (A)</label>
+        <input id="ic{{index}}" placeholder="例如：5" value="{{item.ic}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="ic"/>
+      </view>
+      <view class="form-group">
+        <label for="icAngle{{index}}">Ic角度 (°)</label>
+        <input id="icAngle{{index}}" placeholder="例如：120" value="{{item.icAngle}}" bindinput="handleBranchInput" data-index="{{index}}" data-field="icAngle"/>
+      </view>
+    </view>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculateBusDiff">计算</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">母线差动电流：</text>
+      <text>{{result.diffCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">是否合格：</text>
+      <text>{{result.isQualified ? '是' : '否'}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">可能问题：</text>
+      <text>{{result.isQualified ? '无' : '某支路CT接线错误或存在故障'}}</text>
+    </view>
+  </view>
+</view>

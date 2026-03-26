@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="header">
+    <text class="back" bindtap="goBack">&lt; 返回</text>
+    <text class="title">添加间隔</text>
+  </view>
+  
+  <view class="form">
+    <view class="form-group">
+      <label for="intervalName">间隔名称</label>
+      <input id="intervalName" placeholder="例如：1号主变间隔" value="{{intervalForm.name}}" bindinput="handleInput" data-field="name"/>
+    </view>
+    <view class="form-group">
+      <label for="intervalVoltageLevel">电压等级</label>
+      <picker bindchange="bindVoltageLevelChange" value="{{intervalForm.voltageLevelIndex}}" range="{{voltageLevels}}">
+        <view class="picker">
+          {{voltageLevels[intervalForm.voltageLevelIndex]}}
+        </view>
+      </picker>
+    </view>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="goBack">取消</button>
+    <button class="btn btn-primary" bindtap="addInterval">保存</button>
+  </view>
+</view>

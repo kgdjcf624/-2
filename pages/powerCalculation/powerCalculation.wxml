@@ -1,0 +1,114 @@
+<view class="container">
+  <view class="section-title">
+    <text>电压</text>
+  </view>
+  
+  <view class="form-group">
+    <label for="ua">Ua (V)</label>
+    <input id="ua" placeholder="例如：57.7" value="{{form.ua}}" bindinput="handleInput" data-field="ua"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="uaAngle">Ua角度 (°)</label>
+    <input id="uaAngle" placeholder="例如：0" value="{{form.uaAngle}}" bindinput="handleInput" data-field="uaAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ub">Ub (V)</label>
+    <input id="ub" placeholder="例如：57.7" value="{{form.ub}}" bindinput="handleInput" data-field="ub"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ubAngle">Ub角度 (°)</label>
+    <input id="ubAngle" placeholder="例如：-120" value="{{form.ubAngle}}" bindinput="handleInput" data-field="ubAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="uc">Uc (V)</label>
+    <input id="uc" placeholder="例如：57.7" value="{{form.uc}}" bindinput="handleInput" data-field="uc"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ucAngle">Uc角度 (°)</label>
+    <input id="ucAngle" placeholder="例如：120" value="{{form.ucAngle}}" bindinput="handleInput" data-field="ucAngle"/>
+  </view>
+  
+  <view class="section-title">
+    <text>电流</text>
+  </view>
+  
+  <view class="form-group">
+    <label for="ia">Ia (A)</label>
+    <input id="ia" placeholder="例如：10" value="{{form.ia}}" bindinput="handleInput" data-field="ia"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="iaAngle">Ia角度 (°)</label>
+    <input id="iaAngle" placeholder="例如：-30" value="{{form.iaAngle}}" bindinput="handleInput" data-field="iaAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ib">Ib (A)</label>
+    <input id="ib" placeholder="例如：10" value="{{form.ib}}" bindinput="handleInput" data-field="ib"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ibAngle">Ib角度 (°)</label>
+    <input id="ibAngle" placeholder="例如：-150" value="{{form.ibAngle}}" bindinput="handleInput" data-field="ibAngle"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="ic">Ic (A)</label>
+    <input id="ic" placeholder="例如：10" value="{{form.ic}}" bindinput="handleInput" data-field="ic"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="icAngle">Ic角度 (°)</label>
+    <input id="icAngle" placeholder="例如：90" value="{{form.icAngle}}" bindinput="handleInput" data-field="icAngle"/>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculatePower">计算</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">A相有功功率：</text>
+      <text>{{result.pa}}W</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">B相有功功率：</text>
+      <text>{{result.pb}}W</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">C相有功功率：</text>
+      <text>{{result.pc}}W</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">总有功功率：</text>
+      <text>{{result.totalP}}W</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">A相无功功率：</text>
+      <text>{{result.qa}}Var</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">B相无功功率：</text>
+      <text>{{result.qb}}Var</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">C相无功功率：</text>
+      <text>{{result.qc}}Var</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">总无功功率：</text>
+      <text>{{result.totalQ}}Var</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">接线检查：</text>
+      <text>{{result.isCorrectWiring ? '接线正确' : '请检查接线'}}</text>
+    </view>
+  </view>
+</view>

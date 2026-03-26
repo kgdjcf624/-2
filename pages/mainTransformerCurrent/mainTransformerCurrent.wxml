@@ -1,0 +1,100 @@
+<view class="container">
+  <view class="form-group">
+    <label for="currentConnectionGroup">接线组别</label>
+    <input id="currentConnectionGroup" placeholder="例如：Yd11" value="{{form.connectionGroup}}" bindinput="handleInput" data-field="connectionGroup"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentTransformerRating">变压器额定容量 (kVA)</label>
+    <input id="currentTransformerRating" placeholder="例如：1000" value="{{form.transformerRating}}" bindinput="handleInput" data-field="transformerRating"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentHighVoltage">高压侧额定电压 (kV)</label>
+    <input id="currentHighVoltage" placeholder="例如：10" value="{{form.highVoltage}}" bindinput="handleInput" data-field="highVoltage"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentLowVoltage">低压侧额定电压 (V)</label>
+    <input id="currentLowVoltage" placeholder="例如：400" value="{{form.lowVoltage}}" bindinput="handleInput" data-field="lowVoltage"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentShortCircuitImpedance">短路阻抗 (%)</label>
+    <input id="currentShortCircuitImpedance" placeholder="例如：5" value="{{form.shortCircuitImpedance}}" bindinput="handleInput" data-field="shortCircuitImpedance"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentCtRatioHigh">高压侧CT变比</label>
+    <input id="currentCtRatioHigh" placeholder="例如：1200/5" value="{{form.ctRatioHigh}}" bindinput="handleInput" data-field="ctRatioHigh"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentCtRatioLow">低压侧CT变比</label>
+    <input id="currentCtRatioLow" placeholder="例如：3000/5" value="{{form.ctRatioLow}}" bindinput="handleInput" data-field="ctRatioLow"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentTestVoltage">高压侧施加电压 (V)</label>
+    <input id="currentTestVoltage" placeholder="例如：380" value="{{form.testVoltage}}" bindinput="handleInput" data-field="testVoltage"/>
+  </view>
+  
+  <view class="form-group">
+    <label for="currentShortCircuitSide">短路侧</label>
+    <picker bindchange="bindShortCircuitSideChange" value="{{form.shortCircuitSideIndex}}" range="{{shortCircuitSides}}">
+      <view class="picker">
+        {{shortCircuitSides[form.shortCircuitSideIndex]}}
+      </view>
+    </picker>
+  </view>
+  
+  <view class="form-group">
+    <label>变压器铭牌</label>
+    <view class="image-upload">
+      <image wx:if="{{imageUrl}}" src="{{imageUrl}}" mode="aspectFit" class="uploaded-image"/>
+      <view wx:else class="upload-placeholder">
+        <text>点击上传或拍照</text>
+      </view>
+      <button class="btn btn-secondary" bindtap="chooseImage">选择图片</button>
+      <button class="btn btn-primary" bindtap="takePhoto">拍照</button>
+    </view>
+  </view>
+  
+  <view class="btn-group">
+    <button class="btn btn-secondary" bindtap="navigateBack">取消</button>
+    <button class="btn btn-primary" bindtap="calculateMainTransformerCurrent">计算</button>
+    <button class="btn btn-primary" bindtap="gotoHexagonTest">测六角图</button>
+  </view>
+  
+  <view class="result" wx:if="{{showResult}}">
+    <text class="section-title">计算结果</text>
+    <view class="result-item">
+      <text class="result-label">接线组别：</text>
+      <text>{{result.connectionGroup}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">短路阻抗：</text>
+      <text>{{result.shortCircuitImpedance}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">高压侧一次电流：</text>
+      <text>{{result.highPrimaryCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">高压侧二次电流：</text>
+      <text>{{result.highSecondaryCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">低压侧一次电流：</text>
+      <text>{{result.lowPrimaryCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">低压侧二次电流：</text>
+      <text>{{result.lowSecondaryCurrent}}</text>
+    </view>
+    <view class="result-item">
+      <text class="result-label">变压器变比：</text>
+      <text>{{result.transformerRatio}}</text>
+    </view>
+  </view>
+</view>
